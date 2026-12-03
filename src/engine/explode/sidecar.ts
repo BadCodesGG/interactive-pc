@@ -93,7 +93,7 @@ export interface Sidecar {
 
 export type SidecarResult = { ok: true; sidecar: Sidecar } | { ok: false; errors: string[] };
 
-// Copied from three/src/animation/PropertyBinding.js (r186): whitespace becomes "_", then the
+// Copied from three/src/animation/PropertyBinding.js (r187): whitespace becomes "_", then the
 // characters reserved for animation track paths ([ ] . : /) are removed. Nothing else changes, so
 // "émoji" survives the loader. The unit test compares this against three's own function.
 const RESERVED_RE = /[[\].:/]/g;

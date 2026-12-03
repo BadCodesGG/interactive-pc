@@ -10,3 +10,8 @@ updates:
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]
+    ignore:
+      # TypeScript stays on 6.0: typescript-eslint supports only <6.1.0 and refuses to
+      # load under 7 (typescript-eslint issue 10940). Drop this entry once 7 is supported.
+      - dependency-name: "typescript"
+        versions: [">=6.1"]
