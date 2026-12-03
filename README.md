@@ -104,7 +104,7 @@ npm run build
 npm run test:stage
 ```
 
-It boots `next start` and drives both routes in Chrome: the explode checks on `/`, and on `/build` the server-rendered tray, a part placed from the keyboard, a wrong order refused with its reason, and a full Guided build ending on the boot screen. Both routes also check for zero console errors and hold the payload budgets. Screenshots go to `.stage-shots/` (override with `STAGE_SHOTS_DIR`); set `STAGE_URL` to test a server that is already running. Add every new feature route to `ROUTES` in `scripts/check-stage.mjs`.
+It boots `next start` and drives both routes in Chrome: the explode checks on `/`, and on `/build` the server-rendered tray, a part placed from the keyboard, a wrong order refused with its reason, and a full Guided build ending on the boot screen. Both routes also check for zero console errors and hold the payload budgets. Screenshots go to `.stage-shots/` (override with `STAGE_SHOTS_DIR`); set `STAGE_URL` to test a server that is already running. Add every new feature route to `ROUTES` in `scripts/check-stage.mjs`, and every new page route to `PAGES` in `src/app/sitemap.ts` (`src/app/seo-routes.test.ts` fails on a page the sitemap misses).
 
 CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and the build on every push to `main`, not on pull requests; `check:sidecar` and `test:stage` stay local.
 
