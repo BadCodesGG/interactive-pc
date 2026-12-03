@@ -10,3 +10,12 @@ updates:
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]
+    ignore:
+      # TypeScript stays on 6.0: typescript-eslint supports only <6.1.0 and refuses to
+      # load under 7 (typescript-eslint issue 10940). Drop this entry once 7 is supported.
+      - dependency-name: "typescript"
+        versions: [">=6.1"]
+      # n8ao stays on 2.0: 2.1.0 ships a 106.1 KB gz AO chunk, over the 100 KB budget in
+      # scripts/check-stage.mjs. Drop this entry once the budget is revisited.
+      - dependency-name: "n8ao"
+        versions: [">=2.1"]
