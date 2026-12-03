@@ -55,7 +55,7 @@ const STAGE_MARKERS = [
   "KHR_materials_emissive_strength", // GLTFLoader
   "MeshoptDecoder", // three's Meshopt decoder
 ];
-// R3F 9.8 constructs a THREE.Clock, which three 0.186 deprecates. The only allowed THREE. warning.
+// R3F 9.8 constructs a THREE.Clock, which three 0.187 deprecates. The only allowed THREE. warning.
 const ALLOWED_WARNING = /THREE\.Clock: This module has been deprecated/;
 
 const SHOTS = path.resolve(ROOT, process.env.STAGE_SHOTS_DIR ?? ".stage-shots");

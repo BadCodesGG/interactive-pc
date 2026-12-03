@@ -59,7 +59,7 @@ Each part moves by its authored `explode` vector if it has one; otherwise radial
 
 - **Import the stage only through `next/dynamic` with `ssr: false`, from a Client Component** (`stage-client.tsx`). The `@/engine/explode` barrel deliberately omits `stage`, `plan` and `camera`: importing any of them statically puts three into the route's initial JS. `test:stage` fails if `WebGLRenderer` appears in an initial chunk.
 - **The sibling `import("three")` in `stage-client.tsx` is load-bearing.** It gives three its own chunk, fetched in parallel. Without it the bundler folds the engine into three's chunk and the stage budget (120 KB gzipped, three excluded) cannot be measured.
-- **`<Canvas flat>`, never `<Canvas shadows>`.** Without `flat`, R3F's ACES tone mapping recolours every material; `shadows` selects `PCFSoftShadowMap`, which three 0.186 replaces with a warning. Shadows are switched on in `onCreated` with `PCFShadowMap`.
+- **`<Canvas flat>`, never `<Canvas shadows>`.** Without `flat`, R3F's ACES tone mapping recolours every material; `shadows` selects `PCFSoftShadowMap`, which three 0.187 replaces with a warning. Shadows are switched on in `onCreated` with `PCFShadowMap`.
 - **WebGL 2 only.** The probe in `gate.tsx` accepts only a `webgl2` context, so browsers with WebGL 1 never download three.
 - **Per-frame values never go through React.** The store publishes `k` (the explode amount) only when a tween settles; the canvas reads the live value with `store.frameK()`.
 - **Camera focus uses `fitToSphere`, not `fitToBox`.** camera-controls' `fitToBox` snaps to the nearest axis-aligned angle, which shows flat parts edge-on.
@@ -77,7 +77,7 @@ Each part moves by its authored `explode` vector if it has one; otherwise radial
 
 ## Running it
 
-Node 22 or 24.
+Node 22 (22.13 or later) or 24.
 
 ```bash
 git clone https://github.com/BadCodesGG/interactive-pc.git
