@@ -1371,7 +1371,7 @@ export default function ExplodeStage({
       gl={{ powerPreference: "low-power", antialias: !mobile }}
       camera={{ fov: 35, near: 0.05, far: 500, position: [6, 4, 8] }}
       onCreated={({ gl }) => {
-        // Never the `shadows` prop: it selects PCFSoftShadowMap, which three 0.187 replaces with a
+        // Never the `shadows` prop: it selects PCFSoftShadowMap, which three 0.186 replaces with a
         // console warning.
         gl.shadowMap.enabled = true;
         gl.shadowMap.type = THREE.PCFShadowMap;
