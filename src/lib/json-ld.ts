@@ -13,9 +13,10 @@ export const SITE_JSON_LD = {
 } as const;
 
 /**
- * JSON for a `<script type="application/ld+json">` body. `<` is written as `<`, which JSON reads
- * back as the same character, so no value can close the script element early.
+ * JSON for a `<script type="application/ld+json">` body. Every `<` is written as its JSON unicode
+ * escape (a backslash, then u003c), which JSON reads back as the same character, so no value can
+ * close the script element early.
  */
-export function jsonLdHtml(data: unknown): string {
+export function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }

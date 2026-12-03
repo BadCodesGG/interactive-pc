@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { jsonLdHtml, SITE_JSON_LD } from "./json-ld";
+import { serializeJsonLd, SITE_JSON_LD } from "./json-ld";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./site";
 
 describe("site JSON-LD", () => {
@@ -17,11 +17,11 @@ describe("site JSON-LD", () => {
   });
 
   it("serialises to JSON that parses back to the same object", () => {
-    expect(JSON.parse(jsonLdHtml(SITE_JSON_LD))).toEqual(SITE_JSON_LD);
+    expect(JSON.parse(serializeJsonLd(SITE_JSON_LD))).toEqual(SITE_JSON_LD);
   });
 
   it("escapes < so a value cannot close the script element", () => {
-    const html = jsonLdHtml({ name: "</script><script>alert(1)</script>" });
+    const html = serializeJsonLd({ name: "</script><script>alert(1)</script>" });
     expect(html).not.toContain("<");
     expect(html).toContain("\\u003c/script>");
     expect(JSON.parse(html)).toEqual({ name: "</script><script>alert(1)</script>" });
