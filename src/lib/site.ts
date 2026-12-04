@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 /** The production custom domain. A literal on purpose: a relative or deployment URL makes Slack and Facebook drop the image. */
 export const SITE_URL = "https://pc.badcodes.dev";
 export const SITE_NAME = "Interactive";
+/** The descriptive app name used in structured data (JSON-LD); titles and cards keep SITE_NAME. */
+export const APP_NAME = "Interactive PC Teardown";
 export const SITE_DESCRIPTION = "Pull a gaming PC apart in 3D, read what every part does, then build it yourself in the right order.";
 
 /** The share image in `public/`. Next resolves the relative url against `metadataBase` in the layout. */

@@ -1,19 +1,23 @@
 import { describe, expect, it } from "vitest";
 import { serializeJsonLd, SITE_JSON_LD } from "./json-ld";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./site";
+import { APP_NAME, SITE_DESCRIPTION, SITE_URL } from "./site";
 
 describe("site JSON-LD", () => {
   it("is a schema.org WebApplication with the required fields", () => {
     expect(SITE_JSON_LD).toEqual({
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      name: SITE_NAME,
+      name: APP_NAME,
       url: SITE_URL,
       description: SITE_DESCRIPTION,
       author: { "@type": "Organization", name: "BadCodes", url: "https://badcodes.dev" },
       applicationCategory: "EducationalApplication",
       operatingSystem: "Any (web browser)",
     });
+  });
+
+  it("names the app exactly \"Interactive PC Teardown\"", () => {
+    expect(SITE_JSON_LD.name).toBe("Interactive PC Teardown");
   });
 
   it("serialises to JSON that parses back to the same object", () => {
