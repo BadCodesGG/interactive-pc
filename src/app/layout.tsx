@@ -70,9 +70,8 @@ export default function RootLayout({
           <footer className="border-t border-border py-6 text-sm text-ink-tertiary">
             <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 md:flex-row md:px-6 md:items-center md:justify-between">
               <p>
-                Built by{" "}
                 <a href="https://badcodes.dev" className="text-ink-secondary underline-offset-4 hover:text-accent hover:underline">
-                  badcodes.dev
+                  Part of badcodes.dev
                 </a>
               </p>
               <ul aria-label="Credits" className="flex max-w-2xl flex-col gap-1 md:text-right">

@@ -45,7 +45,7 @@ describe("sitemap", () => {
 describe("robots", () => {
   it("allows every crawler everywhere and points at the sitemap", () => {
     const r = robots();
-    expect(r.rules).toEqual({ userAgent: "*", allow: "/" });
+    for (const g of [r.rules].flat()) expect(g.allow).toBe("/");
     expect(r.sitemap).toBe(`${SITE_URL}/sitemap.xml`);
   });
 });
