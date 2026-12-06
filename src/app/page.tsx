@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BuildSheet } from "@/components/build-sheet";
+import { HomeIntro } from "@/components/home-intro";
 import { pcCopy, pcSidecar } from "@/data/pc";
 import { DeepLinkSync, ExplodeControls, ExplodeProvider, InfoPanel, PartList, StageTools, XrayControl } from "@/engine/explode";
 import { defaultPickIds } from "@/data/showcase";
@@ -36,16 +37,7 @@ export default function Page() {
       <main className="mx-auto max-w-7xl px-4 py-8 md:px-6 md:py-10">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
           <div className="flex min-w-0 flex-col gap-4">
-            <header className="flex max-w-3xl flex-col gap-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.04em] text-ink-secondary">Gaming PC · 18 parts</p>
-              <h1 className="text-[32px] leading-[38px] font-extrabold tracking-[-0.02em] text-ink md:text-[40px] md:leading-[46px]">
-                A gaming PC, taken apart
-              </h1>
-              <p className="text-[15px] leading-[22px] text-ink-secondary">
-                Press Explode to pull the machine apart in three stages: the panels, then the card, drives, power and fans, then
-                the cooler, memory and CPU off the board. Pick a part in the view or on the sheet to read what it does.
-              </p>
-            </header>
+            <HomeIntro />
             <div className="relative">
             <StageClient
               sidecar={pcSidecar}

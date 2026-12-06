@@ -74,6 +74,10 @@ export default function RootLayout({
                 <a href="https://badcodes.dev" className="text-ink-secondary underline-offset-4 hover:text-accent hover:underline">
                   badcodes.dev
                 </a>
+                {" · "}
+                <a href="https://badcodes.dev" className="text-ink-secondary underline-offset-4 hover:text-accent hover:underline">
+                  Part of badcodes.dev
+                </a>
               </p>
               <ul aria-label="Credits" className="flex max-w-2xl flex-col gap-1 md:text-right">
                 {credits.map((c) => (

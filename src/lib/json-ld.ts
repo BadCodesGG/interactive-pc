@@ -1,22 +1,23 @@
-import { APP_NAME, SITE_DESCRIPTION, SITE_URL } from "./site";
-
-/** The site's schema.org description, rendered once by the root layout. */
-export const SITE_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: APP_NAME,
-  url: SITE_URL,
-  description: SITE_DESCRIPTION,
-  author: { "@type": "Organization", name: "BadCodes", url: "https://badcodes.dev" },
-  applicationCategory: "EducationalApplication",
-  operatingSystem: "Any (web browser)",
-} as const;
+import { graph, jsonLdString, siteNode, webApplication } from "@/lib/seo-kit";
+import { APP_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./site";
 
 /**
- * JSON for a `<script type="application/ld+json">` body. Every `<` is written as its JSON unicode
- * escape (a backslash, then u003c), which JSON reads back as the same character, so no value can
- * close the script element early.
+ * The site's schema.org graph, rendered once by the root layout: the pc.badcodes.dev WebSite (part of
+ * badcodes.dev, authored by its Person) and the app in it.
  */
+export const SITE_JSON_LD = graph(
+  siteNode({ url: SITE_URL, name: SITE_NAME, description: SITE_DESCRIPTION }),
+  webApplication({
+    url: SITE_URL,
+    name: APP_NAME,
+    description: SITE_DESCRIPTION,
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Any (web browser)",
+    image: `${SITE_URL}/og.jpg`,
+  }),
+);
+
+/** JSON for a `<script type="application/ld+json">` body, with `<` escaped. */
 export function serializeJsonLd(data: unknown): string {
-  return JSON.stringify(data).replace(/</g, "\\u003c");
+  return jsonLdString(data);
 }
