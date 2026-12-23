@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono, Manrope } from "next/font/google";
 import Link from "next/link";
 import { credits } from "@/data/credits";
+import { KidsFrame } from "@/components/kids-frame";
 import { ThemeToggle, themeScript } from "@/engine/explode";
 import { serializeJsonLd, SITE_JSON_LD } from "@/lib/json-ld";
 import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -44,6 +45,7 @@ export default function RootLayout({
       <head>
         {/* Sets data-theme before first paint, so a dark visitor never sees a light flash. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript() }} />
+        <KidsFrame />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(SITE_JSON_LD) }} />
       </head>
       <body className="flex min-h-full flex-col">
